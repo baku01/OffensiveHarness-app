@@ -15,7 +15,7 @@ Recon, auditoria de código, análise de binários e correções, com ferramenta
 
 **[Baixar a última versão](https://github.com/baku01/OffensiveHarness-app/releases/latest)**
 
-[Instalação](#instalação) · [Primeiros passos](#primeiros-passos) · [Recursos](#recursos) · [Ferramentas](#as-62-ferramentas) · [Modelos](#modelos-e-provedores) · [Segurança](#segurança-e-privacidade) · [Dúvidas](#dúvidas-comuns)
+[Instalação](#instalação) · [Primeiros passos](#primeiros-passos) · [Recursos](#recursos) · [Ferramentas](#as-63-ferramentas) · [Modelos](#modelos-e-provedores) · [Segurança](#segurança-e-privacidade) · [Dúvidas](#dúvidas-comuns)
 
 <br>
 
@@ -37,7 +37,7 @@ os modelos são os que **você** configura.
 
 | | |
 |---|---|
-| **62 ferramentas nativas** | Arquivos, terminal, navegador, nmap, SAST, segredos, binários, memória de processos, LSP. Todas desligadas até você ligar. |
+| **63 ferramentas nativas** | Arquivos, terminal, navegador, nmap, SAST, segredos, binários, memória de processos, LSP. Todas desligadas até você ligar. |
 | **Aprovação com diff real** | Você vê o comando ou a alteração exata antes de ela acontecer. |
 | **O modelo que você quiser** | Mais de 30 provedores prontos, modelos locais e as CLIs Claude Code, Codex, NotHoly e OpenCode. |
 | **Subagentes e workflows** | Vários agentes em paralelo, com quadro de tarefas compartilhado. |
@@ -132,6 +132,7 @@ Analise este binário: cabeçalho, entropia, strings suspeitas e próximos passo
 - **Binários (Mach-O, ELF e PE):** funções, desmontagem, referências, grafo de chamadas, proteções, assinatura e comparação entre versões.
 - **Aplicativos:** APK, AAB, IPA, JAR, ASAR e `.app`: manifesto, classes, bytecode, janelas e IPC do Electron, endpoints, source maps e o que a versão publicada expõe.
 - **Formatos:** .NET, Java, WebAssembly, Go, Rust, Swift, firmware, UEFI, Python compilado, EVM, SQLite, pcap, EVTX e outros.
+- **Evidências:** cada conclusão guarda o arquivo, a análise e o trecho que a comprova, e pode ser reconferida depois. Roteiros prontos em `/investigar`, `/comparar-versoes` e `/crash`.
 - **Tudo em Rust e só leitura:** nada é executado. O motor externo **REA** continua como opção.
 - **Memória de processos:** busque, refine e edite valores na memória, com visão hexadecimal.
 - **Navegador do agente:** ele navega, clica e lê páginas; você acompanha as capturas e pode assumir o controle.
@@ -164,7 +165,7 @@ Analise este binário: cabeçalho, entropia, strings suspeitas e próximos passo
 - O histórico é resumido quando a janela do modelo enche, ou quando você pede com `/compact`.
 - Estilos de resposta mais enxutos com `/caveman` e `/style`.
 
-## As 62 ferramentas
+## As 63 ferramentas
 
 Cada uma tem a própria permissão: perguntar, leitura automática ou negar.
 
@@ -174,7 +175,7 @@ Cada uma tem a própria permissão: perguntar, leitura automática ou negar.
 | **Código** | mapa do repositório, LSP, SAST (`code_audit`), segredos (`secret_scan`) |
 | **Execução** | `bash`, tarefas em segundo plano, terminais interativos |
 | **Web e rede** | busca, leitura de páginas, navegador, `nmap` |
-| **Engenharia reversa** | binários (`binary_analyze`), aplicativos (`app_analyze`), formatos (`format_analyze`), memória de processos, REA |
+| **Engenharia reversa** | binários (`binary_analyze`), aplicativos (`app_analyze`), formatos (`format_analyze`), evidências (`evidence`), memória de processos, REA |
 | **Agentes** | subagentes, mensagens, equipe, workflow |
 | **Sessão** | lista de tarefas, goal, perguntas, busca em conversas, skills |
 | **Sistema** | controle do computador, recursos MCP |
