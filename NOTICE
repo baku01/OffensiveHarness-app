@@ -1,0 +1,97 @@
+OffensiveHarness
+Atribuições de software de terceiros portado ou incorporado (texto de licença em `licenses/` e em
+THIRD_PARTY_NOTICES.md). Os portes do engine do Caveman que não constam da lista acima estão em "Outros portes".
+
+== Caveman (JuliusBrussee/caveman) — Apache License 2.0 ==
+
+Este produto inclui portes, com alterações, do engine de compressão do Caveman
+(https://github.com/JuliusBrussee/caveman, commit c5fea1e, `git describe` v5.1.0-4-gc5fea1e0; o store CCR
+— crates/oh-core/src/economy/store/ccr.rs — continua no commit anterior 2e068f7).
+Caveman — Copyright 2026 Julius Brussee. Licença: `licenses/Apache-2.0-caveman.txt` (cópia verbatim do LICENSE do upstream).
+
+Arquivos portados (cada um indica no cabeçalho a origem e o resumo das alterações):
+- crates/oh-core/src/economy/html/readability.rs        ← engine/compressors/html.go
+- crates/oh-core/src/economy/html/axtree.rs             ← engine/compressors/axtree.go
+- crates/oh-core/src/economy/code_skeleton/cgo.rs      ← engine/compressors/code_cgo.go
+- crates/oh-core/src/economy/code_skeleton/gdscript.rs ← engine/compressors/code_gdscript.go
+- crates/oh-core/src/economy/code_skeleton/listing.rs  ← engine/compressors/code_listing.go
+- crates/oh-core/src/economy/code_skeleton/options.rs  ← engine/compressors/code_options.go
+- crates/oh-core/src/economy/store/ccr.rs              ← engine/ccr/{store,store_sqlite,store_generation}.go,
+                                                          engine/ccr/sqlite_{file,parent}_{security,identity}_*.go
+- crates/oh-core/tests/golden/caveman/in/*             ← trechos de testes e fixtures do upstream (engine/**/*_test.go,
+                                                          engine/evals/fixtures, engine/compressors/testdata, browse/testdata)
+                                                          e fontes do próprio upstream usados como corpus de verificação
+                                                          (`code-fx-*`, `html-fx-*`, `ax-fx-*`).
+- crates/oh-core/tests/golden/caveman/out/*            ← saídas geradas pelo código Go do upstream sobre esse corpus.
+
+== Go standard library (sort) — BSD 3-Clause ==
+
+crates/oh-core/src/economy/code_skeleton/gosort.rs reproduz `sort.Slice` (pdqsort) de sort/zsortfunc.go, sort/sort.go e
+sort/slice.go do Go 1.26; crates/oh-core/src/economy/table/csv.rs reproduz o subconjunto usado de `encoding/csv`
+(reader.go/writer.go, Go 1.26); crates/oh-core/src/economy/go_unicode.rs é GERADO a partir das tabelas do pacote `unicode`
+do Go 1.26 (Unicode 15.0.0). Copyright 2009 The Go Authors. All rights reserved.
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+following conditions are met: (1) redistributions of source code must retain the above copyright notice, this list of
+conditions and the following disclaimer; (2) redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with
+the distribution; (3) neither the name of Google Inc. nor the names of its contributors may be used to endorse or
+promote products derived from this software without specific prior written permission. THIS SOFTWARE IS PROVIDED BY
+THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. (Texto completo: https://go.dev/LICENSE)
+
+== Dependências adicionadas pelos portes (todas MIT) ==
+
+- dom_query 0.30 (parser/DOM HTML5 sobre html5ever; Copyright (c) dom_query contributors) — usado por html/readability.rs.
+- tree-sitter-cpp 0.23 (Copyright (c) 2014 Max Brunsfeld) e tree-sitter-java 0.23 (Copyright (c) 2017 Ayman Nadeem) —
+  gramáticas usadas por code_skeleton/cgo.rs, junto de tree-sitter, tree-sitter-{c,go,python,rust,typescript} já presentes.
+
+== Outros portes (Caveman, Apache-2.0, commit c5fea1e) ==
+
+Cada arquivo indica no cabeçalho a origem e as divergências. Todos em crates/oh-core/src/economy/:
+- detect.rs                      ← engine/detect.go
+- filewrap.rs, listing.rs        ← engine/filewrap.go, engine/listing.go
+- codexexec.rs                   ← engine/codexexec.go
+- safety.rs                      ← engine/safety/safety.go
+- tokens.rs                      ← engine/tokens/tokens.go
+- bm25.rs                        ← engine/contextwindow/contextwindow.go
+- query.rs                       ← engine/compressors/relevance.go
+- retrieve_query.rs              ← engine/retrieve_query.go
+- invariants.rs, redundancy.rs, lineends.rs ← engine/compressors/{invariants,redundancy,lineends}.go
+- logs.rs                        ← engine/compressors/{log,repetition}.go
+- markdown.rs                    ← engine/compressors/text.go
+- terminal.rs                    ← engine/compressors/terminal.go, engine/detect.go (looksLikeTerminal)
+- diff.rs                        ← engine/compressors/diff.go
+- search.rs                      ← engine/compressors/searchresult.go
+- config.rs                      ← engine/compressors/config.go
+- table.rs                       ← engine/compressors/tabular.go
+- test_report.rs                 ← engine/compressors/testreport.go
+- json_arrays.rs, gojson.rs      ← engine/compressors/json.go
+- toon.rs, toon/{decode,eligible,tv}.rs ← engine/compressors/{toon,toon_encode,toon_decode,toon_eligible}.go
+- tool_schema.rs, tool_schema/annotations.rs ← engine/compressors/{toolschema,toolschema_annotations}.go
+- crates/oh-core/src/economy/tests/golden/*  ← entradas/saídas do Go e testdata do upstream (toolschema_constraints_catalog,
+                                     semente FuzzTOONRoundTrip) usados como corpus de verificação.
+- crates/oh-core/tests/golden/caveman/in/*    ← corpus de verificação; arquivos do upstream copiados sem alteração:
+    ax-fx-cdp-local, ax-fx-high-noise   ← engine/compressors/testdata/axtree_{cdp_local_page,high_noise}.json
+    html-fx-article                     ← engine/evals/fixtures/article.html
+    html-fx-checkout, html-fx-dashboard ← browse/testdata/{agent_checkout,order_dashboard}.html
+    html-fx-popup, html-fx-store-listing ← extension/popup.html, extension/store-assets/listing.html
+    code-fx-sample-{go,py,ts}           ← engine/evals/fixtures/sample.{go,py,ts}
+    code-fx-go-*                        ← engine/compressors/{axtree,code_cgo,code_gdscript,code_listing,code_nocgo,compressor}.go
+    code-fx-py-*                        ← evals/{llm_run,measure}.py, .blocks/release-smoke.py, benchmarks/{render_charts,run}.py
+    code-fx-ts-*                        ← packages/cli/src/{agent-mcp,device-auth.generated,home-acl,learn-autopilot,learn-trends}.ts
+    Os code-own-* e os demais *-own-* são escritos à mão para este projeto (não vêm do upstream).
+- crates/oh-core/src/economy/tests/golden/tools/, crates/oh-core/tests/golden/caveman/tools/, tools/caveman-golden/
+                                 ← programas auxiliares (Go e Python) que dependem do código do upstream, usados só para
+                                     gerar os goldens; não fazem parte do build.
+
+== Textos de skills do Caveman (Apache-2.0) ==
+
+crates/oh-core/src/economy/skills/*.md são traduções para pt-BR, regra por regra, dos `SKILL.md` e dos agentes `cavecrew-*`
+do Caveman (commit c5fea1e) (caveman, ultracave, megacave, caveman-commit, caveman-review, caveman-compress, caveman-help,
+cavecrew e cavecrew-{investigator,builder,reviewer}); são texto de prompt em uso pelo app. O mapa de fidelidade está em
+crates/oh-core/src/economy/tests/skill_rule_map.json.
+
+== DeepSeek Harness (deepseek-ai/deepseek-harness) — MIT ==
+
+Interface, subagentes, equipe, goal, LSP, workflow e guardas do loop foram portados do DeepSeek Harness (MIT, Copyright
+(c) 2026 DeepSeek); cada arquivo indica o caminho de origem. Texto da licença e escopo em THIRD_PARTY_NOTICES.md.
