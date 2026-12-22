@@ -138,7 +138,8 @@ Analise este binário: cabeçalho, entropia, strings suspeitas e próximos passo
 
 <img src="docs/screenshots/changes.png" alt="Painel Mudanças com os arquivos alterados por autor, o diff lado a lado e os botões Commit, Push e PR" width="920">
 
-- **Terminal embutido** com cores, sugestões enquanto você digita e fonte de símbolos incluída.
+- **Terminal embutido** com cores e fonte de símbolos incluída. Para colorir e sugerir comandos enquanto você digita,
+  instale os plugins: `brew install zsh-autosuggestions zsh-syntax-highlighting`.
 - **Explorador de arquivos:** arraste do Finder para copiar para o projeto.
 - **Mudanças:** cada arquivo alterado, quem alterou (agente, subagente ou externo) e o diff.
 - **Checkpoints por turno:** volte a pasta da conversa para antes de qualquer turno.
